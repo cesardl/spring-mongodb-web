@@ -5,6 +5,8 @@
       layout:decorator="default">
 <head>
     <title>Product List</title>
+    <link rel="stylesheet" href="/webjars/bootstrap/5.3.8/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="/css/style.css"/>
 </head>
 <body>
 <div layout:fragment="content" class="row">
@@ -25,8 +27,8 @@
                 </thead>
                 <tbody>
                 <tr th:each="product : ${products}">
-                    <td th:text="${product.prodId}"></td>
-                    <td><a th:text="${product.prodName}" th:href="@{'/show/' + ${product.id}}"></a></td>
+                    <td><a th:text="${product.prodId}" th:href="@{'/show/' + ${product.id}}"></a></td>
+                    <td th:text="${product.prodName}"></td>
                     <td th:text="${product.prodDesc}"></td>
                     <td th:text="${product.prodPrice}"></td>
                 </tr>

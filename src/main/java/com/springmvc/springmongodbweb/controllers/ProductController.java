@@ -4,6 +4,7 @@ import com.springmvc.springmongodbweb.forms.ProductForm;
 import com.springmvc.springmongodbweb.models.Product;
 import com.springmvc.springmongodbweb.repositories.ProductRepository;
 import org.apache.commons.lang3.RandomStringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
@@ -11,7 +12,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.util.StringUtils;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -77,13 +77,13 @@ public class ProductController {
 
     @RequestMapping("/show/{id}")
     public String show(@PathVariable String id, Model model) {
-        model.addAttribute("product", productRepository.findOne(id));
+        model.addAttribute("product", productRepository.findById(id).orElseThrow());
         return "show";
     }
 
     @RequestMapping("/delete")
     public String delete(@RequestParam String id) {
-        Product product = productRepository.findOne(id);
+        Product product = productRepository.findById(id).orElseThrow();
         productRepository.delete(product);
 
         return "redirect:/product";
@@ -92,7 +92,7 @@ public class ProductController {
     @RequestMapping("/edit/{id}")
     public String edit(@PathVariable String id, Model model) {
         LOG.info("Looking for product with id {}", id);
-        Product product = productRepository.findOne(id);
+        Product product = productRepository.findById(id).orElseThrow();
 
         if (StringUtils.isEmpty(product.getProdId())) {
             product.setProdId(generatedCode());
@@ -109,7 +109,7 @@ public class ProductController {
             return "edit";
         }
 
-        Product product = productRepository.findOne(productForm.getId());
+        Product product = productRepository.findById(productForm.getId()).orElseThrow();
         modelMapper.map(productForm, product);
 
         LOG.debug("Trying to update object {}", ToStringBuilder.reflectionToString(product));
@@ -120,6 +120,6 @@ public class ProductController {
     }
 
     private String generatedCode() {
-        return RandomStringUtils.random(18, false, true);
+        return RandomStringUtils.secure().next(18, false, true);
     }
 }

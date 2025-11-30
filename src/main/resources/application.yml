@@ -1,17 +1,24 @@
 spring:
   main.banner-mode: 'off'
 
+  application:
+    name: Spring Mongodb Web
+
   # mongodb
   data:
     mongodb:
       database: springmongodb
       host: localhost
       port: 27017
+      username: root
+      password: example
+      authentication-database: admin
 
 server:
   error:
     whitelabel.enabled: false
     include-stacktrace: always
+  port: 9090
 
 # logging
 logging:
